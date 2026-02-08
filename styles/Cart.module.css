@@ -1,0 +1,144 @@
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.cartName {
+  text-align: center;
+  color: #73052a;
+  margin-bottom: 30px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f7e7f2;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.details {
+  flex: 1;
+}
+
+.details h3 {
+  margin: 0 0 4px;
+  color: rgb(102, 3, 65);
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  padding: 5px 10px;
+  border: none;
+  background: #b3003c;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.itemTotal {
+  font-weight: bold;
+  min-width: 80px;
+  text-align: right;
+}
+
+.removeBtn {
+  border: none;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #b3003c;
+  color: #f8f1f3;
+  transition: 0.2s ease;
+}
+
+.removeBtn:hover {
+  background: #b3003c;
+  color: #f8f1f3;
+}
+
+.summary {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.checkout {
+  background: #b3003c;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.empty {
+  padding: 60px;
+  text-align: center;
+}
+.title{
+  text-align: right;
+  font-size: 20px;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #e6ffef;
+  color: #0a7a3a;
+  border: 1px solid #9be5b8;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease-out;
+  z-index: 999;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Highlight newly added item */
+.highlight {
+  animation: glow 1.2s ease-in-out;
+  border: 2px solid #6ccf9a;
+  background: #f0fff7;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 rgba(108, 207, 154, 0.0);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(108, 207, 154, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(108, 207, 154, 0.0);
+  }
+}
