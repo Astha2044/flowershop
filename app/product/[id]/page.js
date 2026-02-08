@@ -106,7 +106,7 @@ export default function ProductDetail() {
 
   const handleAddToCart = () => {
     addToCart(product);
-    router.push("/cart");
+    router.push("/cart?added=1");
   };
 
   return (

@@ -4,29 +4,27 @@ import Image from "next/image";
 import { useCart } from "../../context/CartContext";
 import styles from "../../styles/Cart.module.css";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function CartPage() {
   const { cart, increaseQty, decreaseQty, removeItem, total } = useCart();
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const [showToast, setShowToast] = useState(false);
+ 
+  const showToast = searchParams.get("added") === "1";
 
   useEffect(() => {
-    const added = searchParams.get("added");
+    if (!showToast) return;
 
-    if (added === "1") {
-      setShowToast(true);
+    const t = setTimeout(() => {
+      router.replace("/cart"); 
+    }, 2000);
 
-      setTimeout(() => {
-        setShowToast(false);
-        router.replace("/cart");
-      }, 2000);
-    }
-  }, [searchParams, router]);
+    return () => clearTimeout(t);
+  }, [showToast, router]);
 
-  if (cart.length === 0) {
+  if (!cart || cart.length === 0) {
     return (
       <div className={styles.empty}>
         <h2>Your cart is empty 🛒</h2>
@@ -40,7 +38,7 @@ export default function CartPage() {
 
       {showToast && (
         <div className={styles.toast}>
-           Product added to cart successfully!
+          Product added to cart successfully!
         </div>
       )}
 
