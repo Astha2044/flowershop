@@ -7,11 +7,11 @@ import styles from "../styles/ProductCard.module.css";
 import { useCart } from "../context/CartContext";
 
 export default function ProductCard({ id, name, price, image }) {
-  const { addToCart } = useCart();
+  const { addItem } = useCart();
   const router = useRouter();
 
   const handleAdd = () => {
-    addToCart({ id, name, price, image });
+    addItem({ id, name, price, image });
     router.push("/cart?added=1");
   };
 

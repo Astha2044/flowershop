@@ -20,7 +20,7 @@ export default function ContactPage() {
       <div className={styles.topSection}>
         <div className={styles.imageBox}>
           <Image
-            src="/images/rose2.jpg"
+            src="/images/mixed.jpg"
             alt="Contact Flower Shop"
             fill
             className={styles.image}

@@ -95,7 +95,7 @@ const products = [
 export default function ProductDetail() {
   const router = useRouter();
   const params = useParams();
-  const { addToCart } = useCart();
+  const { addItem } = useCart();
 
   const id = Number(params.id);
   const product = products.find((p) => p.id === id);
@@ -105,7 +105,7 @@ export default function ProductDetail() {
   }
 
   const handleAddToCart = () => {
-    addToCart(product);
+    addItem(product);
     router.push("/cart?added=1");
   };
 

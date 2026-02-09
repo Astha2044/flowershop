@@ -2,6 +2,11 @@ import Hero from "@/components/Hero";
 import ProductGrid from "@/components/ProductGrid";
 import Link from "next/link";
 import Features from "@/components/Features";
+import FeaturedCategories from "@/components/FeaturedCategories";
+import Testimonials from "@/components/Review";
+import OccasionBanner from "@/components/OccasionBanner";
+import Newsletter from "@/components/Newsletter";
+
 const products = [
   {
     id: 1,
@@ -36,6 +41,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <FeaturedCategories />
       <section style={{ padding: "60px 20px", background: "#fff" }}>
         <h2
           style={{
@@ -69,7 +75,10 @@ function Home() {
         >View All Flowers  
         </Link>
         </div>
+        <OccasionBanner />
         <Features/>
+        <Newsletter />
+        <Testimonials />
     </>
   );
 }

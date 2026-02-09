@@ -6,19 +6,18 @@ import styles from "../../styles/Cart.module.css";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-export default function CartPage() {
+function CartPage() {
   const { cart, increaseQty, decreaseQty, removeItem, total } = useCart();
   const searchParams = useSearchParams();
   const router = useRouter();
 
- 
   const showToast = searchParams.get("added") === "1";
 
   useEffect(() => {
     if (!showToast) return;
 
     const t = setTimeout(() => {
-      router.replace("/cart"); 
+      router.replace("/cart");
     }, 2000);
 
     return () => clearTimeout(t);
@@ -37,9 +36,7 @@ export default function CartPage() {
       <h1 className={styles.cartName}>Your Cart</h1>
 
       {showToast && (
-        <div className={styles.toast}>
-          Product added to cart successfully!
-        </div>
+        <div className={styles.toast}>Product added to cart successfully!</div>
       )}
 
       <div className={styles.list}>
@@ -63,9 +60,7 @@ export default function CartPage() {
               <button onClick={() => increaseQty(item.id)}>+</button>
             </div>
 
-            <div className={styles.itemTotal}>
-              ₹{item.price * item.qty}
-            </div>
+            <div className={styles.itemTotal}>₹{item.price * item.qty}</div>
 
             <button
               className={styles.removeBtn}
@@ -84,3 +79,4 @@ export default function CartPage() {
     </div>
   );
 }
+export default CartPage;

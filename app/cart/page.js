@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import CartClient from "./CartClient";
+import CartClient from "./Cart";
 
 export default function CartPage() {
   return (

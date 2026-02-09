@@ -1,6 +1,7 @@
 import styles from "../styles/Hero.module.css";
 import Image from "next/image";
 import Link from "next/link";
+
 function Hero() {
   return (
     <section className={styles.hero}>
@@ -27,3 +28,4 @@ function Hero() {
 }
 
 export default Hero;
+   
